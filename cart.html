@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | TDK Book Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f59e0b',
+                        secondary: '#64748b',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-slate-200">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-white tracking-wider">TDK <span
+                            class="text-primary">BOOKS</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Gallery</a>
+                        <a href="shop.html"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Discover</a>
+                        <a href="cart.html"
+                            class="relative text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-primary">
+                            Cart
+                            <span
+                                class="cart-count hidden absolute -top-1 -right-1 bg-primary text-dark text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </a>
+                        <a href="about.html"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">About</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-16 px-4 max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-12">
+            <h1 class="text-4xl font-serif font-bold fade-in">Shopping Cart</h1>
+            <a href="shop.html"
+                class="text-primary hover:text-yellow-400 font-medium flex items-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Continue Shopping
+            </a>
+        </div>
+
+        <!-- Empty Cart Message -->
+        <div id="empty-cart" class="hidden text-center py-20">
+            <svg class="w-24 h-24 mx-auto text-gray-600 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Your cart is empty</h2>
+            <p class="text-gray-400 mb-8">Add some books to get started!</p>
+            <a href="shop.html"
+                class="inline-block bg-primary text-dark font-bold px-8 py-3 rounded-xl hover:bg-yellow-400 transition-all">
+                Browse Books
+            </a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Cart Items -->
+            <div id="cart-items" class="flex-1 space-y-6 fade-in">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+
+            <!-- Order Summary -->
+            <div id="order-summary" class="w-full lg:w-96 fade-in delay-100">
+                <div class="glass p-8 rounded-2xl sticky top-32">
+                    <h2 class="text-2xl font-serif font-bold text-white mb-6">Order Summary</h2>
+
+                    <div class="space-y-4 mb-8 text-gray-300">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div id="discount-row" class="flex justify-between text-green-400 hidden">
+                            <span id="discount-label">Discount</span>
+                            <span id="discount-amount">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Shipping</span>
+                            <span id="shipping">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>Free shipping on orders over $75</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Tax (8%)</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="border-t border-white/10 pt-4 flex justify-between text-white font-bold text-lg">
+                            <span>Total</span>
+                            <span id="total" class="text-primary">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Discount Info -->
+                    <div class="bg-primary/10 border border-primary/30 rounded-lg p-4 mb-6">
+                        <p class="text-sm text-primary font-medium mb-2">💰 Special Discounts:</p>
+                        <ul class="text-xs text-gray-300 space-y-1">
+                            <li>• 10% off orders over $50</li>
+                            <li>• 20% off orders over $100</li>
+                        </ul>
+                    </div>
+
+                    <button
+                        class="w-full bg-primary text-dark font-bold py-4 rounded-xl hover:bg-yellow-400 transition-all shadow-lg hover:shadow-primary/50 mb-4 transform hover:-translate-y-1">
+                        Checkout Now
+                    </button>
+                    <p class="text-xs text-center text-gray-500">Secure Checkout powered by TDK</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover | TDK Book Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f59e0b',
+                        secondary: '#64748b',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-slate-200">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.location.href='index.html'">
+                    <span class="text-2xl font-serif font-bold text-white tracking-wider">TDK <span
+                            class="text-primary">BOOKS</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Gallery</a>
+                        <a href="shop.html"
+                            class="text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-primary">Discover</a>
+                        <a href="cart.html"
+                            class="relative text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">
+                            Cart
+                            <span
+                                class="cart-count hidden absolute -top-1 -right-1 bg-primary text-dark text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </a>
+                        <a href="about.html"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">About</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Header -->
+    <div class="pt-32 pb-12 px-4 max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-8 fade-in">Find Your Next Adventure</h1>
+
+        <div class="max-w-2xl mx-auto relative mb-12 fade-in">
+            <input type="text" placeholder="Search by title, author, or ISBN..."
+                class="w-full glass bg-white/5 border border-white/20 rounded-full py-4 px-8 text-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-gray-500 text-white">
+            <button
+                class="absolute right-2 top-2 bg-primary text-dark p-2.5 rounded-full hover:bg-yellow-400 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Category Tabs -->
+    <div class="sticky top-20 z-40 bg-darker border-b border-white/10 py-4 mb-8 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="index.html"
+                    class="category-tab px-6 py-2 rounded-full border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all text-sm font-medium">
+                    Home
+                </a>
+                <button onclick="scrollToCategory('fiction')" id="tab-fiction"
+                    class="category-tab px-6 py-2 rounded-full border border-primary bg-primary/10 text-primary transition-all text-sm font-medium">
+                    Fiction
+                </button>
+                <button onclick="scrollToCategory('non-fiction')" id="tab-non-fiction"
+                    class="category-tab px-6 py-2 rounded-full border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all text-sm font-medium">
+                    Non-Fiction
+                </button>
+                <button onclick="scrollToCategory('sci-fi')" id="tab-sci-fi"
+                    class="category-tab px-6 py-2 rounded-full border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all text-sm font-medium">
+                    Sci-Fi
+                </button>
+                <button onclick="scrollToCategory('biography')" id="tab-biography"
+                    class="category-tab px-6 py-2 rounded-full border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all text-sm font-medium">
+                    Biography
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Grid by Category -->
+    <section class="max-w-7xl mx-auto px-4 pb-24" id="all">
+
+        <!-- Fiction Category -->
+        <div class="mb-16 fade-in" id="fiction">
+            <div class="flex items-center mb-8">
+                <h2 class="text-3xl font-serif font-bold text-white">Fiction</h2>
+                <div class="ml-4 h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Fiction Book 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Great Adventure</h3>
+                    <p class="text-sm text-gray-400 mb-2">J.R. Tolkien</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$24.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">1984</h3>
+                    <p class="text-sm text-gray-400 mb-2">George Orwell</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$15.50</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">To Kill a Mockingbird</h3>
+                    <p class="text-sm text-gray-400 mb-2">Harper Lee</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$18.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 4 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Hobbit</h3>
+                    <p class="text-sm text-gray-400 mb-2">J.R.R. Tolkien</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$20.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 5 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Pride and Prejudice</h3>
+                    <p class="text-sm text-gray-400 mb-2">Jane Austen</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$16.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 6 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Catcher in the Rye</h3>
+                    <p class="text-sm text-gray-400 mb-2">J.D. Salinger</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$17.50</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 7 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Animal Farm</h3>
+                    <p class="text-sm text-gray-400 mb-2">George Orwell</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$14.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Fiction Book 8 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Brave New World</h3>
+                    <p class="text-sm text-gray-400 mb-2">Aldous Huxley</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$19.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Non-Fiction Category -->
+        <div class="mb-16 fade-in" id="non-fiction">
+            <div class="flex items-center mb-8">
+                <h2 class="text-3xl font-serif font-bold text-white">Non-Fiction</h2>
+                <div class="ml-4 h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Non-Fiction Book 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Think Like a Monk</h3>
+                    <p class="text-sm text-gray-400 mb-2">Jay Shetty</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$19.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1491841573634-28140fc7ced7?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Atomic Habits</h3>
+                    <p class="text-sm text-gray-400 mb-2">James Clear</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$22.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Power of Now</h3>
+                    <p class="text-sm text-gray-400 mb-2">Eckhart Tolle</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$18.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 4 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Sapiens</h3>
+                    <p class="text-sm text-gray-400 mb-2">Yuval Noah Harari</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$25.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 5 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Educated</h3>
+                    <p class="text-sm text-gray-400 mb-2">Tara Westover</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$21.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 6 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Subtle Art of Not Giving a
+                        F*ck</h3>
+                    <p class="text-sm text-gray-400 mb-2">Mark Manson</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$17.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 7 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Can't Hurt Me</h3>
+                    <p class="text-sm text-gray-400 mb-2">David Goggins</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$23.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Non-Fiction Book 8 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The 7 Habits of Highly Effective
+                        People</h3>
+                    <p class="text-sm text-gray-400 mb-2">Stephen Covey</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$20.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sci-Fi Category -->
+        <div class="mb-16 fade-in" id="sci-fi">
+            <div class="flex items-center mb-8">
+                <h2 class="text-3xl font-serif font-bold text-white">Sci-Fi</h2>
+                <div class="ml-4 h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Sci-Fi Book 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Dune</h3>
+                    <p class="text-sm text-gray-400 mb-2">Frank Herbert</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$28.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Foundation</h3>
+                    <p class="text-sm text-gray-400 mb-2">Isaac Asimov</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$21.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Ender's Game</h3>
+                    <p class="text-sm text-gray-400 mb-2">Orson Scott Card</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$19.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 4 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Martian</h3>
+                    <p class="text-sm text-gray-400 mb-2">Andy Weir</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$24.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 5 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Neuromancer</h3>
+                    <p class="text-sm text-gray-400 mb-2">William Gibson</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$18.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 6 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1484589065579-248aad0d8b13?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Hitchhiker's Guide to the
+                        Galaxy</h3>
+                    <p class="text-sm text-gray-400 mb-2">Douglas Adams</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$16.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 7 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Snow Crash</h3>
+                    <p class="text-sm text-gray-400 mb-2">Neal Stephenson</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$22.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi Book 8 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Ready Player One</h3>
+                    <p class="text-sm text-gray-400 mb-2">Ernest Cline</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$20.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biography Category -->
+        <div class="mb-16 fade-in" id="biography">
+            <div class="flex items-center mb-8">
+                <h2 class="text-3xl font-serif font-bold text-white">Biography</h2>
+                <div class="ml-4 h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Biography Book 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1629196914375-f7e48f477b6d?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Steve Jobs</h3>
+                    <p class="text-sm text-gray-400 mb-2">Walter Isaacson</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$32.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Becoming</h3>
+                    <p class="text-sm text-gray-400 mb-2">Michelle Obama</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$26.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Long Walk to Freedom</h3>
+                    <p class="text-sm text-gray-400 mb-2">Nelson Mandela</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$29.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 4 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Einstein: His Life and Universe
+                    </h3>
+                    <p class="text-sm text-gray-400 mb-2">Walter Isaacson</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$28.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 5 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">The Diary of a Young Girl</h3>
+                    <p class="text-sm text-gray-400 mb-2">Anne Frank</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$15.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 6 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Shoe Dog</h3>
+                    <p class="text-sm text-gray-400 mb-2">Phil Knight</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$24.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 7 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">Born a Crime</h3>
+                    <p class="text-sm text-gray-400 mb-2">Trevor Noah</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$22.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <!-- Biography Book 8 -->
+                <div class="glass-card rounded-xl overflow-hidden group p-4"
+                    onclick="window.location.href='product.html'">
+                    <div class="aspect-[2/3] rounded-lg overflow-hidden mb-4 bg-gray-700 relative">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=400"
+                            alt="Book"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-white mb-1 truncate">When Breath Becomes Air</h3>
+                    <p class="text-sm text-gray-400 mb-2">Paul Kalanithi</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">$19.99</span>
+                        <button
+                            class="text-xs uppercase font-bold tracking-wider hover:text-primary transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-gray-400">
+            <div class="mb-4 md:mb-0">
+                <span class="text-2xl font-serif font-bold text-white">TDK <span
+                        class="text-primary">BOOKS</span></span>
+            </div>
+            <p class="text-sm">&copy; 2026 TDK Book Shop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // Smooth scroll to category
+        function scrollToCategory(category) {
+            const element = document.getElementById(category);
+            if (element) {
+                const offset = 180; // Account for sticky nav + tabs
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Update active tab
+                document.querySelectorAll('.category-tab').forEach(tab => {
+                    tab.classList.remove('border-primary', 'bg-primary/10', 'text-primary');
+                    tab.classList.add('border-white/20');
+                });
+
+                const activeTab = document.getElementById('tab-' + category);
+                if (activeTab) {
+                    activeTab.classList.add('border-primary', 'bg-primary/10', 'text-primary');
+                    activeTab.classList.remove('border-white/20');
+                }
+            }
+        }
+
+        // Highlight active tab on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['fiction', 'non-fiction', 'sci-fi', 'biography'];
+            let currentSection = 'all';
+
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 250 && rect.bottom >= 250) {
+                        currentSection = section;
+                    }
+                }
+            });
+
+            // Update active tab based on scroll position
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('border-primary', 'bg-primary/10', 'text-primary');
+                tab.classList.add('border-white/20');
+            });
+
+            const activeTab = document.getElementById('tab-' + currentSection);
+            if (activeTab) {
+                activeTab.classList.add('border-primary', 'bg-primary/10', 'text-primary');
+                activeTab.classList.remove('border-white/20');
+            }
+        });
+    </script>
+    <script src="cart.js"></script>
+    <script src="shop-cart.js"></script>
+</body>
+
+</html>
